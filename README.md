@@ -3,7 +3,7 @@
 
 # INFRA-SUPABASE-VAULT
 
-![license: MIT](././docs/badges/license.svg) ![npm: v0.2.0](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: canonical](././docs/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v0.2.0](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: canonical](././paradox/badges/docs.svg)
 
 Provides the Supabase Vault secret-store infrastructure lifecycle adapter for Ankhorage Infra.
 
@@ -11,7 +11,7 @@ Compose the canonical Supabase Vault secret-store lifecycle without owning secre
 
 ## Documentation
 
-Open `./docs/index.html` locally in your browser to browse the complete documentation.
+Open `./paradox/index.html` locally in your browser to browse the complete documentation.
 
 ## Public API
 

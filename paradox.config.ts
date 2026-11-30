@@ -13,6 +13,6 @@ export default defineParadoxConfig({
   },
 
   output: {
-    dir: './docs',
+    dir: './paradox',
   },
 });
