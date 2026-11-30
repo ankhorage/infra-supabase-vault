@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage Supabase Vault Infrastructure",
+  "summary": "Provides the Supabase Vault secret-store infrastructure lifecycle adapter for Ankhorage Infra.",
+  "purpose": "Compose the canonical Supabase Vault secret-store lifecycle without owning secret CRUD or the Vault SQL migration source.",
+  "domain": "Supabase Vault secret-store infrastructure",
+  "responsibilities": [
+    "Validate and plan the Supabase Vault secret-store lifecycle for portable infrastructure intent.",
+    "Reconcile and inspect the persistent project and environment Vault namespace through the published Secrets boundary.",
+    "Destroy confirmed owned Vault namespace resources without exposing resolved secret values."
+  ],
+  "boundaries": [
+    "Does not define provider-neutral infrastructure contracts.",
+    "Does not own secret CRUD or the Supabase Vault SQL migration source.",
+    "Does not expose resolved secret values outside the trusted execution boundary."
+  ],
+  "audience": [
+    "Infrastructure hosts selecting Supabase Vault as a secret-store service.",
+    "Operators reconciling Supabase Vault namespaces through portable infrastructure intent."
+  ],
+  "useCases": [
+    "Validate Supabase Vault prerequisites for a selected infrastructure environment.",
+    "Plan, reconcile, inspect, and report the persistent Vault namespace lifecycle.",
+    "Explicitly destroy confirmed Vault namespace resources."
+  ],
+  "architecture": {
+    "role": "An infrastructure service adapter translating portable secret-store intent to the published Supabase Vault Secrets boundary.",
+    "invariants": [
+      "Secret CRUD and the single Vault SQL migration source remain owned by @ankhorage/secrets-supabase-vault.",
+      "Vault namespace resource identities remain project- and environment-scoped.",
+      "Resolved secret values never cross the trusted execution boundary."
+    ]
+  },
+  "implements": [
+    {
+      "packageName": "@ankhorage/contracts",
+      "subpath": "./infra",
+      "interfaceId": "InfraServiceAdapter"
+    }
+  ],
+  "constraints": {
+    "configuration": [
+      "A Supabase database selection and Supabase Vault secret-store selection are required."
+    ],
+    "security": [
+      "Resolved secret values remain inside the trusted execution boundary.",
+      "Destruction requires explicit confirmation of complete owned resource identities."
+    ],
+    "limitations": [
+      "The package does not manage the Supabase Vault SQL migration source or direct secret CRUD."
+    ]
+  }
+}
