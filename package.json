@@ -1,0 +1,72 @@
+{
+  "name": "@ankhorage/infra-supabase-vault",
+  "version": "0.1.0",
+  "description": "Supabase Vault infrastructure lifecycle adapter for Ankhorage Infra.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/infra-supabase-vault.git"
+  },
+  "homepage": "https://github.com/ankhorage/infra-supabase-vault#readme",
+  "bugs": {
+    "url": "https://github.com/ankhorage/infra-supabase-vault/issues"
+  },
+  "keywords": [
+    "ankhorage",
+    "supabase",
+    "vault",
+    "infra",
+    "adapter"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
+    "check-types": "bun run typecheck",
+    "test": "bun test src",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "knip:test": "bun run knip:check",
+    "docs": "paradox",
+    "changeset": "ankhorage-changeset",
+    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "version-packages": "ankhorage-changeset version",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@ankhorage/contracts": "^26.20.1",
+    "@ankhorage/secrets-supabase-vault": "^1.1.2"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.12.11",
+    "@ankhorage/paradox": "^0.6.0",
+    "@types/bun": "^1.4.5",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "bun@1.4.5"
+}
