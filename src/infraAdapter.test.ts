@@ -15,6 +15,7 @@ import { createInfraAdapter, infraAdapterDescriptor } from './index.js';
 
 test('exports the Contracts catalog descriptor', () => {
   expect(infraAdapterDescriptor).toEqual(INFRA_ADAPTER_CATALOG['supabase-vault']);
+  expect(infraAdapterDescriptor.package).toBe('@ankhorage/infra-supabase-vault');
   expect(isInfraAdapterDescriptor(infraAdapterDescriptor)).toBe(true);
 });
 
