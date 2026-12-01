@@ -6,7 +6,38 @@
 
 Package: `@ankhorage/infra-supabase-vault`
 
-Supabase Vault infrastructure lifecycle adapter for Ankhorage Infra.
+Title: Ankhorage Supabase Vault Infrastructure
+
+Provides the Supabase Vault secret-store infrastructure lifecycle adapter for Ankhorage Infra.
+
+Purpose: Compose the canonical Supabase Vault secret-store lifecycle without owning secret CRUD or the Vault SQL migration source.
+
+Audience:
+
+- Infrastructure hosts selecting Supabase Vault as a secret-store service.
+- Operators reconciling Supabase Vault namespaces through portable infrastructure intent.
+
+## Scope and boundaries
+
+Responsibilities:
+
+- Validate and plan the Supabase Vault secret-store lifecycle for portable infrastructure intent.
+- Reconcile and inspect the persistent project and environment Vault namespace through the published Secrets boundary.
+- Destroy confirmed owned Vault namespace resources without exposing resolved secret values.
+
+Boundaries:
+
+- Does not define provider-neutral infrastructure contracts.
+- Does not own secret CRUD or the Supabase Vault SQL migration source.
+- Does not expose resolved secret values outside the trusted execution boundary.
+
+Architecture role: An infrastructure service adapter translating portable secret-store intent to the published Supabase Vault Secrets boundary.
+
+Architectural invariants:
+
+- Secret CRUD and the single Vault SQL migration source remain owned by @ankhorage/secrets-supabase-vault.
+- Vault namespace resource identities remain project- and environment-scoped.
+- Resolved secret values never cross the trusted execution boundary.
 
 ## Task authority and scope
 
