@@ -1,5 +1,11 @@
 # @ankhorage/infra-supabase-vault
 
+## 0.2.2
+
+### Patch Changes
+
+- 115bf3b: update packages
+
 ## 0.2.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra-supabase-vault",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Supabase Vault infrastructure lifecycle adapter for Ankhorage Infra.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
